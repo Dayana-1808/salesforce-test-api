@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:salesforce="http://www.mulesoft.org/schema/mule/salesforce"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/salesforce http://www.mulesoft.org/schema/mule/salesforce/current/mule-salesforce.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="e6bb00c1-d74f-4fa6-8d20-4fa49cff6564" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<salesforce:sfdc-config name="Salesforce_Config" doc:name="Salesforce Config" doc:id="04050ada-2554-4986-a1bf-7cdd18b5a796" >
+		<salesforce:oauth-client-credentials-connection >
+			<salesforce:oauth-client-credentials clientId="3MVG9HtWXcDGV.nFmmIm5Ns.dRcqB1eyEJwS6Xkhds8vOFuZbfbkuhX9jhHClTEEjxIzOaIcXv0DrMVO4awRw" clientSecret="BF0B05732EFB1337AEB661941DDED7A470CBFE55DE6D43343A01785D9075E875" tokenUrl="https://orgfarm-534949e331-dev-ed.develop.my.salesforce.com/services/oauth2/token" />
+		</salesforce:oauth-client-credentials-connection>
+	</salesforce:sfdc-config>
+	<flow name="salesforce-test-apiFlow" doc:id="1ac87cd8-2d40-4cd3-901e-3c7bc8079f02" >
+		<http:listener doc:name="Listener" doc:id="812bcd3e-36c5-4aba-9dba-9ea1585e6bd9" config-ref="HTTP_Listener_config" path="/create"/>
+		<ee:transform doc:name="Transform Message" doc:id="04bbee31-4819-4850-8624-94ed42bef5a0" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+[{
+	
+	Name: payload.name,
+	Type: payload.types
+}]]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<salesforce:create type="Account" doc:name="Create" doc:id="d8c90fa6-3770-4af9-8a36-041e92ae79d6" config-ref="Salesforce_Config"/>
+		<ee:transform doc:name="Transform Message" doc:id="5475d236-ff40-426b-9561-7779994bfa9a" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="d496ec40-6ab1-4103-8b26-3d046b0728af" message="#[payload]"/>
+	</flow>
+	<!-- [STUDIO:"salesforce-test-apiFlow1"]<flow name="salesforce-test-apiFlow1" doc:id="7024a873-ea6e-464d-811d-6baef87f5b8a" >
+		<http:listener doc:name="Listener" doc:id="abff25a2-ca79-482a-9dd4-13ff9bc718fe" config-ref="HTTP_Listener_config" path="/contact" />
+		<ee:transform doc:name="Transform Message" doc:id="16ba169c-e650-4b1b-a59b-62fd4e512ced" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/java
+&#45;&#45;-
+[{
+	AccountId: payload.id1,
+	LastName: payload.lname,
+	FirstName: payload.fname,
+	Phone: payload.phone
+}&#93;&#93;&#93;></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<salesforce:create type="Contact" doc:name="Create" doc:id="1551e7a5-57d5-4268-88e8-674c5c3de533" config-ref="Salesforce_Config" />
+		<ee:transform doc:name="Transform Message1" doc:id="169592b7-2bda-463c-bba5-cbc1684acb85" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+&#45;&#45;-
+payload&#93;&#93;></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="3ff8165e-b118-464f-9201-db77fb877016" message="#[payload&#93;" />
+	</flow> [STUDIO] -->
+</mule>

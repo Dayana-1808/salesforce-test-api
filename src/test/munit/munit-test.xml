@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="munit-test.xml" />
+	<munit:test name="munit-test-salesforce-test-apiFlowTest" doc:id="da4f251b-f07f-4a56-af01-f1ac8f520bad" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="b1280b5f-befb-417a-bf58-7546d02881e5" processor="salesforce:create">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="Account" attributeName="type" />
+					<munit-tools:with-attribute whereValue="Create" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="d8c90fa6-3770-4af9-8a36-041e92ae79d6" attributeName="doc:id" />
+					<munit-tools:with-attribute whereValue="Salesforce_Config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to salesforce-test-apiFlow" doc:id="4cfbff91-b8d6-413b-9ae7-a873d37fdb3a" name="salesforce-test-apiFlow"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="ea209063-709f-49c5-bd57-c934244c5093" expression="#[payload as String]" is="#[MunitTools::notNullValue()]"/>
+		</munit:validation>
+	</munit:test>
+	<!-- [STUDIO:"munit-test-salesforce-test-apiFlow1Test"]<munit:test name="munit-test-salesforce-test-apiFlow1Test" doc:id="44925107-a35e-40d2-9109-4335acc2856d" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="e1dcf2c7-be71-4207-b5d6-e9af30792eff" processor="salesforce:create">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="Create" attributeName="doc:name" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to salesforce-test-apiFlow1" doc:id="480fbe96-10e4-4c03-b243-99fb9946b673" name="salesforce-test-apiFlow1"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="7c77332f-bdc8-4a4d-be9d-d2ed10cb9829" is="#[MunitTools::notNullValue()&#93;" expression="#[payload&#93;"/>
+		</munit:validation>
+	</munit:test> [STUDIO] -->
+
+
+</mule>
